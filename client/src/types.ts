@@ -17,6 +17,17 @@ export interface JobApplication {
   updatedAt: string;
   company: Company;
   question: Question;
+  recruiter?: Recruiter | null;
+}
+
+export interface Recruiter {
+  id: number;
+  firstName: string;
+  lastName: string;
+  emailAddress?: string;
+  phoneNumber?: string;
+  linkedInUrl?: string;
+  jobApplications?: JobApplication[];
 }
 
 export interface Company {
