@@ -2,14 +2,17 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '~/styles/mui-theme';
-
-const queryClient = new QueryClient();
 import LoginPage from '~/pages/login-page';
 import HomePage from '~/pages/home-page';
 import JobApplicationsNew from '~/pages/job-applications/new';
 import JobApplicationsShowPage from '~/pages/job-applications/show';
+import RecruitersIndexPage from '~/pages/recruiters/index';
+import RecruitersNewPage from '~/pages/recruiters/new';
+import RecruitersShowPage from '~/pages/recruiters/show';
 import AuthContainer from '~/components/auth-container';
 import NavBar from '~/components/nav-bar';
+
+const queryClient = new QueryClient();
 
 function App() {
   const authRoutes = (
@@ -21,6 +24,11 @@ function App() {
         <Route path="job-applications">
           <Route path="new" element={<JobApplicationsNew />} />
           <Route path=":id" element={<JobApplicationsShowPage />} />
+        </Route>
+        <Route path="recruiters">
+          <Route index element={<RecruitersIndexPage />} />
+          <Route path="new" element={<RecruitersNewPage />} />
+          <Route path=":id" element={<RecruitersShowPage />} />
         </Route>
       </Routes>
     </AuthContainer>
