@@ -1,0 +1,12 @@
+.content {
+  display: flex;
+
+  .email,
+  .name {
+    display: flex;
+    flex: 1 1 0px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+}
