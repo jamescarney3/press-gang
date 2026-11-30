@@ -7,7 +7,7 @@ class JobApplication < ApplicationRecord
 
   belongs_to :user
   belongs_to :company
-  belongs_to :recruiter
+  belongs_to :recruiter, optional: true
   has_many :questions
 
   accepts_nested_attributes_for :company
