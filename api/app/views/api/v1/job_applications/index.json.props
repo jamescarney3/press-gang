@@ -1,0 +1,13 @@
+json.array! @job_applications do |job_application|
+  json.partial!(
+    partial: 'api/v1/job_applications/job_application_base',
+    locals: { job_application: job_application }
+  )
+
+  recruiter = job_application.recruiter
+  json.recruiter recruiter ? {
+    id: recruiter.id,
+    first_name: recruiter.first_name,
+    last_name: recruiter.last_name
+  } : nil
+end
