@@ -9,7 +9,7 @@ interface ApplicationsListProps {
 }
 
 const renderApplication = (jobApplication: JobApplication & { company: Company }) => (
-  <Link to={`job-applications/${jobApplication.id}`} key={`application-${jobApplication.id}`} className={styles.link}>
+  <Link to={`/job-applications/${jobApplication.id}`} key={`application-${jobApplication.id}`} className={styles.link}>
     <li className={styles.applicationsListItem}>
       <span>{jobApplication.company?.name}</span>
       <span>{jobApplication.roleTitle}</span>

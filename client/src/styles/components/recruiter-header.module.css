@@ -4,10 +4,7 @@
   padding: var(--spacing-3) var(--spacing-4);
   display: inline-block;
   border-radius: var(--radius-md);
-
-  @media (min-width: 48em) {
-    min-width: 50%;
-  }
+  min-width: 50%;
 
   .avatar {
     width: var(--spacing-32);
