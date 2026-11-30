@@ -1,7 +1,8 @@
 json.partial!(partial: 'api/v1/recruiters/recruiter_base', locals: { recruiter: @recruiter })
 
+job_applications = JobApplicationPolicy.new(Current.user, @recruiter.job_applications).index_scope
 json.job_applications do
-  json.array! @recruiter.job_applications do |job_application|
+  json.array! job_applications do |job_application|
     json.id job_application.id
     json.role_title job_application.role_title
     json.status job_application.status
