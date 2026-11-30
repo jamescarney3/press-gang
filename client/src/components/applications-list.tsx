@@ -14,6 +14,9 @@ const renderApplication = (jobApplication: JobApplication & { company: Company }
       <span>{jobApplication.company?.name}</span>
       <span>{jobApplication.roleTitle}</span>
       <span>
+        {jobApplication.recruiter && [jobApplication.recruiter.firstName, jobApplication.recruiter.lastName].join(' ')}
+      </span>
+      <span>
         <ApplicationStatusChip status={jobApplication.status} />
       </span>
     </li>

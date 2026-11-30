@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@mui/material/styles';
-import theme from '~/styles/mui-theme';
+
 import LoginPage from '~/pages/login-page';
 import HomePage from '~/pages/home-page';
 import JobApplicationsNew from '~/pages/job-applications/new';
@@ -11,6 +11,8 @@ import RecruitersNewPage from '~/pages/recruiters/new';
 import RecruitersShowPage from '~/pages/recruiters/show';
 import AuthContainer from '~/components/auth-container';
 import NavBar from '~/components/nav-bar';
+
+import theme from '~/styles/mui-theme';
 
 const queryClient = new QueryClient();
 
