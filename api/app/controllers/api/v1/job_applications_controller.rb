@@ -5,7 +5,7 @@ module Api
     class JobApplicationsController < Api::V1::ApplicationController
       def index
         @job_applications = policy_scope JobApplication.where(filter_params)
-        render json: @job_applications
+        render :index
       end
 
       def show
@@ -16,6 +16,7 @@ module Api
         render json: @job_application.as_json(include: {
                                                 company: { only: %i[name website_url] },
                                                 comments: { only: %i[id text created_at], methods: [:created_at_ymd] },
+                                                recruiter: { only: %i[first_name last_name] },
                                                 questions: { only: %i[id prompt answer created_at],
                                                              methods: [:created_at_ymd] }
                                               }, methods: [:applied_date])

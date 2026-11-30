@@ -27,7 +27,7 @@ const apiFetch = async (path: string, options?: FetchOptions) => {
 
   if (options?.search) url.search = new URLSearchParams(options.search as Record<string, string>).toString();
 
-  const response = await fetch(url.toString(), { ...apiOptions, ...options } as RequestInit);
+  const response = await fetch(url, { ...apiOptions, ...options } as RequestInit);
 
   if (!response.ok) throw new Error(`http error - status: ${response.status}`);
 
@@ -88,6 +88,10 @@ export const deleteComment = async (id: number) => {
 };
 
 /**** QUESTIONS ****/
+export const getQuestions = async (search: { jobApplicationId?: number; search?: string } = {}) => {
+  return await apiFetch('/questions', { search });
+};
+
 export const createQuestion = async (question: { jobApplicationId: number; prompt: string; answer: string }) => {
   return await apiFetch('/questions', { method: HTTP_METHODS.POST, body: JSON.stringify({ question }) });
 };
@@ -95,4 +99,23 @@ export const createQuestion = async (question: { jobApplicationId: number; promp
 /**** COMPANIES ****/
 export const getCompanies = async () => {
   return await apiFetch('/companies');
+};
+
+/**** RECRUITERS ****/
+export const getRecruiters = async (search: { search?: string } = {}) => {
+  return await apiFetch('/recruiters', { search });
+};
+
+export const createRecruiter = async (recruiter: {
+  firstName: string;
+  lastName?: string;
+  emailAddress?: string;
+  phoneNumber?: string;
+  linkedInUrl?: string;
+}) => {
+  return await apiFetch('/recruiters', { method: HTTP_METHODS.POST, body: JSON.stringify({ recruiter }) });
+};
+
+export const getRecruiter = async (id: number) => {
+  return await apiFetch(['/recruiters', id].join('/'));
 };

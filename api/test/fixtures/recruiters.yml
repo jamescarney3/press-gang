@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  first_name: Bob
+  last_name: Jobson
+  linked_in_url: http://linkedin.com/in/bobjobson
+  email_address: bob.jobson@shanghai.com
+  phone_number: 1-203-456-7890
+
+two:
+  first_name: Alice
+  last_name: Indenturri
+  linked_in_url: http://linkedin.com/in/aliceindenturri
+  email_address: bob.jobson@corvee.com
+  phone_number: 1-098-765-4321

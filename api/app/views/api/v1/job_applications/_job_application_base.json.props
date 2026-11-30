@@ -1,0 +1,10 @@
+
+json.id job_application.id
+json.role_title job_application.role_title
+json.listing_url job_application.listing_url
+json.status job_application.status
+json.company_id job_application.company_id
+json.recruiter_id job_application.recruiter_id
+json.user_id job_application.user_id
+json.created_at job_application.created_at
+json.updated_at job_application.updated_at

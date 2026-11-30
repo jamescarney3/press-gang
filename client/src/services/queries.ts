@@ -10,10 +10,14 @@ import {
   getComments,
   createComment,
   deleteComment,
+  getQuestions,
   createQuestion,
   getCompanies,
+  getRecruiters,
+  createRecruiter,
+  getRecruiter,
 } from '~/services/api';
-import type { JobApplication } from '~/types';
+import type { JobApplication, Recruiter } from '~/types';
 
 export const useGetSession = () => {
   return useQuery({
@@ -107,6 +111,13 @@ export const useCreateJobApplicationComment = (
 };
 
 /**** QUESTIONS ****/
+export const useGetQuestions = (params: { search?: string } = {}) => {
+  return useQuery({
+    queryKey: ['questions', 'index'],
+    queryFn: () => getQuestions({ ...params }),
+  });
+};
+
 export const useCreateJobApplicationQuestion = (
   jobApplicationId: number,
   { onSuccess }: { onSuccess?: () => void } = {},
@@ -126,5 +137,38 @@ export const useGetCompanies = () => {
   return useQuery({
     queryKey: ['companies'],
     queryFn: getCompanies,
+  });
+};
+
+/**** RECRUITERS ****/
+export const useGetRecruiters = (params: { search?: string } = {}) => {
+  return useQuery({
+    queryKey: ['recruiters', params],
+    queryFn: () => getRecruiters(params),
+  });
+};
+
+export const useGetRecruiter = (id: number) => {
+  return useQuery({
+    queryKey: ['recruiter', id],
+    queryFn: () => getRecruiter(id),
+  });
+};
+
+type CreateRecruiterMutationParams = {
+  firstName: string;
+  lastName?: string;
+  emailAddress?: string;
+  phoneNumber?: string;
+  linkedInUrl?: string;
+};
+export const useCreateRecruiter = ({ onSuccess }: { onSuccess?: (recruiter: Recruiter) => void } = {}) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (recruiter: CreateRecruiterMutationParams) => createRecruiter(recruiter),
+    onSuccess: (recruiter: Recruiter) => {
+      client.invalidateQueries({ queryKey: ['recruiters'] });
+      onSuccess?.(recruiter);
+    },
   });
 };
