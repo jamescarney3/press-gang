@@ -109,8 +109,8 @@ export const getRecruiters = async (search: { search?: string } = {}) => {
 export const createRecruiter = async (recruiter: {
   firstName: string;
   lastName?: string;
-  phoneNumber?: string;
   emailAddress?: string;
+  phoneNumber?: string;
   linkedInUrl?: string;
 }) => {
   return await apiFetch('/recruiters', { method: HTTP_METHODS.POST, body: JSON.stringify({ recruiter }) });
