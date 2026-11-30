@@ -10,8 +10,11 @@ import {
   getComments,
   createComment,
   deleteComment,
+  getQuestions,
   createQuestion,
   getCompanies,
+  getRecruiters,
+  getRecruiter,
 } from '~/services/api';
 import type { JobApplication } from '~/types';
 
@@ -107,6 +110,13 @@ export const useCreateJobApplicationComment = (
 };
 
 /**** QUESTIONS ****/
+export const useGetQuestions = (params: { search?: string } = {}) => {
+  return useQuery({
+    queryKey: ['questions', 'index'],
+    queryFn: () => getQuestions({ ...params }),
+  });
+};
+
 export const useCreateJobApplicationQuestion = (
   jobApplicationId: number,
   { onSuccess }: { onSuccess?: () => void } = {},
@@ -126,5 +136,20 @@ export const useGetCompanies = () => {
   return useQuery({
     queryKey: ['companies'],
     queryFn: getCompanies,
+  });
+};
+
+/**** RECRUITERS ****/
+export const useGetRecruiters = (params: { search?: string } = {}) => {
+  return useQuery({
+    queryKey: ['recruiters', params],
+    queryFn: () => getRecruiters(params),
+  });
+};
+
+export const useGetRecruiter = (id: number) => {
+  return useQuery({
+    queryKey: ['recruiter', id],
+    queryFn: () => getRecruiter(id),
   });
 };
