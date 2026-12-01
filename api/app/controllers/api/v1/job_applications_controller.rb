@@ -49,7 +49,7 @@ module Api
       private
 
       def job_application_params
-        params.require(:job_application).permit(:role_title, :listing_url, :status,
+        params.require(:job_application).permit(:role_title, :listing_url, :status, :recruiter_id,
                                                 company_attributes: %i[name website_url])
       end
 
