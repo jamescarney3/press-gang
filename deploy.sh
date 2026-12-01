@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # stop api and client containers
-docker compose -f /usr/local/james/press-gang/docker-compose.production.yml down api client -d
+docker compose -f ${PRODUCTION_ROOT_DIR}/docker-compose.production.yml down api client
 
 # copy source into destination folder
-cp -r . /usr/local/james/press-gang
+cp -r . ${PRODUCTION_ROOT_DIR}
 
 # restart api and client containers
-docker compose -f /usr/local/james/press-gang/docker-compose.production.yml up api client -d
+docker compose -f ${PRODUCTION_ROOT_DIR}/press-gang/docker-compose.production.yml up api client -d
