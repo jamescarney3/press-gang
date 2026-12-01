@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 import type { JobApplication } from '~/types';
 
 interface ApplicationStatusSelectProps {
@@ -7,18 +8,27 @@ interface ApplicationStatusSelectProps {
   children?: ReactNode;
 }
 
-const ApplicationStatusSelect = ({ onChange }: ApplicationStatusSelectProps) => {
+const ApplicationStatusSelect = ({ onChange, value }: ApplicationStatusSelectProps) => {
+  console.log(value);
   return (
     <form>
-      <select onChange={(e) => onChange?.(e.target.value as JobApplication['status'])} value="">
-        <option value="">Update status</option>
-        <option value="applied">applied</option>
-        <option value="in_progress">in progress</option>
-        <option value="stale">stale</option>
-        <option value="rejected">rejected</option>
-        <option value="offered">offered</option>
-        <option value="declined">declined</option>
-      </select>
+      <FormControl sx={{ minWidth: 240, mt: 2 }}>
+        <InputLabel id="application-status-label">Status</InputLabel>
+        <Select
+          labelId="application-status-label"
+          label="Status"
+          value={value}
+          onChange={(e) => onChange?.(e.target.value as JobApplication['status'])}
+        >
+          <MenuItem value="">Update status</MenuItem>
+          <MenuItem value="applied">applied</MenuItem>
+          <MenuItem value="in_progress">in progress</MenuItem>
+          <MenuItem value="stale">stale</MenuItem>
+          <MenuItem value="rejected">rejected</MenuItem>
+          <MenuItem value="offered">offered</MenuItem>
+          <MenuItem value="declined">declined</MenuItem>
+        </Select>
+      </FormControl>
     </form>
   );
 };

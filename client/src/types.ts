@@ -13,10 +13,12 @@ export interface JobApplication {
   roleTitle: string;
   listingUrl: string;
   status: 'applied' | 'rejected' | 'stale' | 'in_progress' | 'offered' | 'declined';
+  appliedDate: string;
   createdAt: string;
   updatedAt: string;
   company: Company;
-  question: Question;
+  questions: Question[];
+  recruiterId?: number | null;
   recruiter?: Recruiter | null;
 }
 
