@@ -1,0 +1,8 @@
+json.id @question.id
+json.prompt @question.prompt
+json.answer @question.answer
+json.createdAt @question.created_at
+json.updatedAt @question.updated_at
+
+json.questionsPath questions_path
+json.editQuestionPath edit_question_path(@question)
