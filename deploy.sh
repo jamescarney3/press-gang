@@ -7,4 +7,4 @@ docker compose -f ${PRODUCTION_ROOT_DIR}/docker-compose.production.yml down api 
 cp -r . ${PRODUCTION_ROOT_DIR}
 
 # restart api and client containers
-docker compose -f ${PRODUCTION_ROOT_DIR}/press-gang/docker-compose.production.yml up api client -d
+docker compose -f ${PRODUCTION_ROOT_DIR}/docker-compose.production.yml up api client -d
