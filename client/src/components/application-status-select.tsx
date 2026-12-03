@@ -9,7 +9,6 @@ interface ApplicationStatusSelectProps {
 }
 
 const ApplicationStatusSelect = ({ onChange, value }: ApplicationStatusSelectProps) => {
-  console.log(value);
   return (
     <form>
       <FormControl sx={{ minWidth: 240, mt: 2 }}>

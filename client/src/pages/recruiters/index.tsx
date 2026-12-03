@@ -1,4 +1,5 @@
-import { LinearProgress } from '@mui/material';
+import { LinearProgress, Button } from '@mui/material';
+import { Link } from 'react-router-dom';
 
 import PageContainer from '~/components/page-container';
 import RecruiterCard from '~/components/recruiter-card';
@@ -21,9 +22,16 @@ const RecruitersIndexPage = () => {
   return (
     <PageContainer>
       <h1>Recruiters</h1>
-      {recruiters.map((recruiter: Recruiter) => (
-        <RecruiterCard key={`recruiter-${recruiter.id}`} recruiter={recruiter} />
-      ))}
+      <section>
+        <Button component={Link} variant="contained" color="primary" size="large" to="new">
+          New Recruiter
+        </Button>
+      </section>
+      <section>
+        {recruiters.map((recruiter: Recruiter) => (
+          <RecruiterCard key={`recruiter-${recruiter.id}`} recruiter={recruiter} />
+        ))}
+      </section>
     </PageContainer>
   );
 };
