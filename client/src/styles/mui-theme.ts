@@ -143,6 +143,13 @@ const theme = createTheme({
         },
       },
     },
+    MuiToolbar: {
+      styleOverrides: {
+        root: {
+          // color: 'var(--color-accent)',
+        },
+      },
+    },
   },
   shape: { borderRadius: 4 },
   spacing: (factor: number) => `calc(var(--spacing-1) * ${factor})`,
