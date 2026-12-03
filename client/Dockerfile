@@ -13,6 +13,9 @@ FROM base AS production-build
 ARG VITE_API_HOST
 ENV VITE_API_HOST=$VITE_API_HOST
 
+# build production artifacts
+RUN pnpm build
+
 FROM nginx:alpine AS production
 
 # copy artifacts from build stage into production stage and make executable
