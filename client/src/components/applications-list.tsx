@@ -1,7 +1,9 @@
+import { Box, Card, CardActionArea, CardContent } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 import ApplicationStatusChip from '~/components/application-status-chip';
 import type { JobApplication, Company } from '~/types';
+
 import styles from '~/styles/components/applications-list.module.css';
 
 interface ApplicationsListProps {
@@ -9,22 +11,33 @@ interface ApplicationsListProps {
 }
 
 const renderApplication = (jobApplication: JobApplication & { company: Company }) => (
-  <Link to={`/job-applications/${jobApplication.id}`} key={`application-${jobApplication.id}`} className={styles.link}>
-    <li className={styles.applicationsListItem}>
-      <span>{jobApplication.company?.name}</span>
-      <span>{jobApplication.roleTitle}</span>
-      <span>
-        {jobApplication.recruiter && [jobApplication.recruiter.firstName, jobApplication.recruiter.lastName].join(' ')}
-      </span>
-      <span>
-        <ApplicationStatusChip status={jobApplication.status} />
-      </span>
-    </li>
-  </Link>
+  <Card component="li" sx={{ my: 2 }} className={styles.applicationList}>
+    <CardActionArea
+      component={Link}
+      to={`/job-applications/${jobApplication.id}`}
+      key={`application-${jobApplication.id}`}
+    >
+      <CardContent className={styles.item}>
+        <div>{jobApplication.company?.name}</div>
+        <div>{jobApplication.roleTitle}</div>
+        <div>
+          {jobApplication.recruiter &&
+            [jobApplication.recruiter.firstName, jobApplication.recruiter.lastName].join(' ')}
+        </div>
+        <div>
+          <ApplicationStatusChip status={jobApplication.status} />
+        </div>
+      </CardContent>
+    </CardActionArea>
+  </Card>
 );
 
 const ApplicationsList = ({ jobApplications = [] }: ApplicationsListProps) => {
-  return <ul className={styles.applicationList}>{jobApplications.map(renderApplication)}</ul>;
+  return (
+    <Box component="ul" sx={{ p: 0 }}>
+      {jobApplications.map(renderApplication)}
+    </Box>
+  );
 };
 
 export default ApplicationsList;

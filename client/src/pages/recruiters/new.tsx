@@ -33,36 +33,11 @@ const RecruitersNewPage = () => {
     <PageContainer>
       <h1>Create Recruiter</h1>
       <form onSubmit={submitRecruiterForm}>
-        <TextField
-          name="firstName"
-          label="First name"
-          autoComplete="given-name"
-          margin="normal"
-          required
-        />
+        <TextField name="firstName" label="First name" autoComplete="given-name" margin="normal" required />
         <TextField name="lastName" label="Last name" autoComplete="family-name" margin="normal" />
-        <TextField
-          name="emailAddress"
-          label="Email address"
-          type="email"
-          autoComplete="email"
-          margin="normal"
-        />
-        <TextField
-          name="phoneNumber"
-          label="Phone number"
-          type="tel"
-          autoComplete="tel"
-          margin="normal"
-        />
-        <TextField
-          name="linkedInUrl"
-          label="LinkedIn URL"
-          type="url"
-          autoComplete="url"
-          margin="normal"
-        />
-
+        <TextField name="emailAddress" label="Email address" type="email" autoComplete="email" margin="normal" />
+        <TextField name="phoneNumber" label="Phone number" type="tel" autoComplete="tel" margin="normal" />
+        <TextField name="linkedInUrl" label="LinkedIn URL" type="url" autoComplete="url" margin="normal" />
         <Button type="submit" variant="contained" color="primary" size="large" sx={{ mt: 4 }}>
           Create recruiter
         </Button>

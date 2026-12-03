@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { FormControl, Grid, InputLabel, LinearProgress, MenuItem, Select } from '@mui/material';
+import { FormControl, Grid, InputLabel, LinearProgress, MenuItem, Select, Box } from '@mui/material';
 import { type SelectChangeEvent } from '@mui/material';
 
 import { useGetJobApplication, useGetRecruiters, useUpdateJobApplication } from '~/services/queries';
@@ -38,10 +38,8 @@ const JobApplicationsShowPage = () => {
   if (isError) return <div>Error</div>;
   return (
     <PageContainer>
-      <section>
-        <ApplicationHeader jobApplication={jobApplication} />
-      </section>
-      <section>
+      <ApplicationHeader jobApplication={jobApplication} />
+      <Box>
         <ApplicationStatusSelect
           onChange={(value: JobApplication['status']) => updateJobApplicationStatus(value)}
           value={jobApplication.status}
@@ -64,7 +62,7 @@ const JobApplicationsShowPage = () => {
           </Select>
           {recruitersError && <div role="alert">Unable to load recruiters.</div>}
         </FormControl>
-      </section>
+      </Box>
       <Grid container spacing={2} sx={{ p: 2 }}>
         <Grid size={6}>
           <ApplicationCommentForm commentableId={jobApplication.id} />

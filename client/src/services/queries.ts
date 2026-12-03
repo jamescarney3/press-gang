@@ -70,7 +70,6 @@ export const useUpdateJobApplication = (
   return useMutation({
     mutationFn: (jobApplicationData: Record<string, unknown>) => updateJobApplication(id, jobApplicationData),
     onSuccess: (jobApplication: JobApplication) => {
-      console.log(['job-application', id]);
       client.invalidateQueries({ queryKey: ['job-application', id] });
       onSuccess?.(jobApplication);
     },

@@ -22,13 +22,9 @@ const RecruitersShowPage = () => {
 
   return (
     <PageContainer>
-      <section>
-        <RecruiterHeader recruiter={recruiter} />
-      </section>
-      <section>
-        <h2>Applications</h2>
-        <ApplicationsList jobApplications={recruiter.jobApplications || []} />
-      </section>
+      <RecruiterHeader recruiter={recruiter} />
+      <h2>Applications</h2>
+      <ApplicationsList jobApplications={recruiter.jobApplications || []} />
     </PageContainer>
   );
 };

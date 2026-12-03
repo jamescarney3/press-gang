@@ -1,28 +1,10 @@
 .application-list {
-  padding: var(--spacing-0);
+  .item {
+    display: flex;
+    align-items: center;
 
-  li {
-    margin: var(--spacing-1) var(--spacing-0);
-  }
-}
-
-.link {
-  color: inherit;
-}
-
-.applications-list-item {
-  display: flex;
-  align-items: center;
-  font-family: var(--font-family-body);
-  background-color: var(--color-bg-muted);
-  padding: var(--spacing-1) var(--spacing-2);
-  border-radius: var(--radius-md);
-
-  &:hover {
-    background-color: var(--color-bg-subtle);
-  }
-
-  * {
-    flex: 1 1 0px;
+    > * {
+      flex: 1 1 0px;
+    }
   }
 }
