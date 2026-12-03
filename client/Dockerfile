@@ -27,7 +27,7 @@ COPY nginx.conf nginx.conf
 COPY production-startup.sh production-startup.sh
 
 # write default nginx config file and start server with startup script
-CMD ["sh", "production-startup.sh"]
+CMD ["/bin/bash", "production-startup.sh"]
 
 FROM base AS development
 
