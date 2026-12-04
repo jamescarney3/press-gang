@@ -1,4 +1,4 @@
-import { LinearProgress, Button, Box } from '@mui/material';
+import { LinearProgress, Button, Box, Stack } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 import PageContainer from '~/components/page-container';
@@ -27,11 +27,11 @@ const RecruitersIndexPage = () => {
           New Recruiter
         </Button>
       </Box>
-      <Box>
+      <Stack component="ul" sx={{ p: 0, gap: 2 }}>
         {recruiters.map((recruiter: Recruiter) => (
           <RecruiterCard key={`recruiter-${recruiter.id}`} recruiter={recruiter} />
         ))}
-      </Box>
+      </Stack>
     </PageContainer>
   );
 };
