@@ -1,7 +1,7 @@
-import { LinearProgress } from '@mui/material';
+import { LinearProgress, Box } from '@mui/material';
 
 import PageContainer from '~/components/page-container';
-import ApplicationsList from '~/components/applications-list';
+import JobApplicationCard from '~/components/job-application-card';
 import { useGetJobApplications, useGetCompanies } from '~/services/queries';
 import type { JobApplication, Company } from '~/types';
 
@@ -40,7 +40,11 @@ const HomePage = () => {
   return (
     <PageContainer>
       <h1>Applications</h1>
-      <ApplicationsList jobApplications={data} />
+      <Box component="ul" sx={{ p: 0 }}>
+        {data.map((jobApplication: JobApplication) => (
+          <JobApplicationCard jobApplication={jobApplication} />
+        ))}
+      </Box>
     </PageContainer>
   );
 };

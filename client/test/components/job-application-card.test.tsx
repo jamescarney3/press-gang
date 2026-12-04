@@ -1,15 +1,15 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 
-import ApplicationsList from '~/components/applications-list';
+import JobApplicationCard from '~/components/job-application-card';
 import type { JobApplication } from '~/types';
 
 vi.mock('react-router-dom');
 
 describe('ApplicationList component', () => {
   it('renders without crashing', () => {
-    const jobApplications = [{}] as JobApplication[];
-    const container = render(<ApplicationsList jobApplications={jobApplications} />);
+    const jobApplication = {} as JobApplication;
+    const container = render(<JobApplicationCard jobApplication={jobApplication} />);
     expect(container).toBeDefined();
   });
 });
