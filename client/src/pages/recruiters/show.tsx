@@ -3,8 +3,9 @@ import { useParams } from 'react-router-dom';
 
 import PageContainer from '~/components/page-container';
 import RecruiterHeader from '~/components/recruiter-header';
-import ApplicationsList from '~/components/applications-list';
+import JobApplicationCard from '~/components/job-application-card';
 import { useGetRecruiter } from '~/services/queries';
+import type { JobApplication } from '~/types';
 
 const RecruitersShowPage = () => {
   const { id } = useParams();
@@ -24,7 +25,10 @@ const RecruitersShowPage = () => {
     <PageContainer>
       <RecruiterHeader recruiter={recruiter} />
       <h2>Applications</h2>
-      <ApplicationsList jobApplications={recruiter.jobApplications || []} />
+      {recruiter.jobApplications.map((jobApplication: JobApplication) => (
+        <JobApplicationCard jobApplication={jobApplication} key={`recruiter-job-application-${jobApplication.id}`} />
+      ))}
+      {/*<ApplicationsList jobApplications={recruiter.jobApplications || []} />*/}
     </PageContainer>
   );
 };

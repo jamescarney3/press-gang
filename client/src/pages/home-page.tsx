@@ -42,7 +42,7 @@ const HomePage = () => {
       <h1>Applications</h1>
       <Box component="ul" sx={{ p: 0 }}>
         {data.map((jobApplication: JobApplication) => (
-          <JobApplicationCard jobApplication={jobApplication} />
+          <JobApplicationCard jobApplication={jobApplication} key={`job-application-${jobApplication.id}`} />
         ))}
       </Box>
     </PageContainer>
