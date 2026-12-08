@@ -3,6 +3,18 @@
   display: flex;
   justify-content: space-between;
 
+  .company-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .company-logo {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+  }
+
   .state {
     display: flex;
     flex-direction: column;
