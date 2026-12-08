@@ -7,6 +7,8 @@ Rails.application.configure do
 
   # Code is not reloaded between requests.
   config.enable_reloading = false
+  config.active_storage.service = :production
+  config.x.api_url = ENV.fetch('API_URL')
 
   # Eager load code on boot for better performance and memory savings (ignored by Rake tasks).
   config.eager_load = true

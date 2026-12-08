@@ -3,6 +3,8 @@
 module Api
   module V1
     class RecruitersController < Api::V1::ApplicationController
+      include ImageAttachmentResponse
+
       def index
         @recruiters = policy_scope Recruiter.all
         @recruiters = @recruiters.includes(fk_associations).where(fk_filters) if fk_filter_params.present?
@@ -13,10 +15,8 @@ module Api
 
       def create
         @recruiter = Recruiter.new(recruiter_params)
-
         authorize @recruiter
-        @recruiter.save!
-
+        save_recruiter!
         render :show
       end
 
@@ -28,11 +28,42 @@ module Api
         render :show
       end
 
+      def avatar
+        recruiter = Recruiter.find(params[:id])
+        authorize recruiter
+        return head :not_found unless recruiter.avatar.attached?
+
+        send_image_attachment(recruiter.avatar)
+      end
+
       private
+
+      ##### UTILS #####
+
+      def save_recruiter!
+        Recruiter.transaction do
+          upload_id = avatar_upload_params[:avatar_upload_id]
+          if upload_id.present?
+            pending_upload = PendingUpload.claim!(upload_id, user: Current.user)
+            @recruiter.avatar.attach(pending_upload.file.blob)
+            pending_upload.destroy!
+          end
+
+          @recruiter.save!
+        end
+      end
+
+      ##### PARAMS #####
 
       # POST, PUT, PATCH
       def recruiter_params
-        params.require(:recruiter).permit(:email_address, :first_name, :last_name, :linked_in_url, :phone_number)
+        params.require(:recruiter).permit(
+          :email_address, :first_name, :last_name, :linked_in_url, :phone_number
+        )
+      end
+
+      def avatar_upload_params
+        params.require(:recruiter).permit(:avatar_upload_id)
       end
 
       # GET

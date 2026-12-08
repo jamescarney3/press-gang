@@ -19,11 +19,16 @@ Rails.application.routes.draw do
   namespace :api, defaults: { format: :json } do
     namespace :v1 do
       resource :session, only: %i[create destroy show]
+      resources :uploads, only: %i[create]
       resources :job_applications, only: %i[index show create update]
-      resources :companies, only: %i[index]
+      resources :companies, only: %i[index] do
+        get :logo, on: :member
+      end
       resources :comments, only: %i[index create destroy]
       resources :questions, only: %i[index create destroy]
-      resources :recruiters, only: %i[index create show]
+      resources :recruiters, only: %i[index create show] do
+        get :avatar, on: :member
+      end
     end
   end
 end
