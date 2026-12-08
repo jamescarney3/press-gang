@@ -12,7 +12,14 @@ const RecruiterHeader = (props: { recruiter: Recruiter }) => {
   return (
     <Box className={styles.recruiterHeader}>
       <Box className={styles.title}>
-        <Avatar className={styles.avatar} />
+        <Avatar
+          className={styles.avatar}
+          src={recruiter.avatarUrl ?? undefined}
+          alt={`${recruiter.firstName} ${recruiter.lastName ?? ''} avatar`}
+          slotProps={{ img: { crossOrigin: 'use-credentials' } }}
+        >
+          {recruiter.firstName?.charAt(0)}
+        </Avatar>
         <h1 className={styles.name}>
           {recruiter.firstName} {recruiter.lastName}
         </h1>

@@ -1,4 +1,4 @@
-import { Box, Card } from '@mui/material';
+import { Avatar, Box, Card } from '@mui/material';
 
 import ApplicationStatusChip from '~/components/application-status-chip';
 import type { JobApplication } from '~/types';
@@ -16,11 +16,22 @@ const ApplicationHeader = (props: ApplicationHeaderProps) => {
   return (
     <Card className={styles.applicationHeader}>
       <Box>
-        <h1 className={styles.companyName}>
-          <a href={jobApplication.company.websiteUrl} target="_blank">
-            {jobApplication.company.name}
-          </a>
-        </h1>
+        <Box className={styles.companyHeading}>
+          <Avatar
+            className={styles.companyLogo}
+            variant="square"
+            src={jobApplication.company.logoUrl ?? undefined}
+            alt={`${jobApplication.company.name} logo`}
+            slotProps={{ img: { crossOrigin: 'use-credentials' } }}
+          >
+            {String(jobApplication.company.name).charAt(0)}
+          </Avatar>
+          <h1 className={styles.companyName}>
+            <a href={jobApplication.company.websiteUrl} target="_blank">
+              {jobApplication.company.name}
+            </a>
+          </h1>
+        </Box>
         <h2 className={styles.roleTitle}>
           <a href={jobApplication.listingUrl} target="_blank">
             {jobApplication.roleTitle}

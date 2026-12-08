@@ -12,4 +12,8 @@ class RecruiterPolicy < ApplicationPolicy
   def index_scope
     record
   end
+
+  def avatar?
+    true
+  end
 end

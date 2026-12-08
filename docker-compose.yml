@@ -12,6 +12,7 @@ services:
       - '3000:3000'
     volumes:
       - ./api:/usr/src/press_gang_api
+      - active_storage:/usr/src/press_gang_api/storage
     environment:
       # rails configs
       RAILS_ENV: development
@@ -50,3 +51,4 @@ services:
 
 volumes:
   postgres:
+  active_storage:

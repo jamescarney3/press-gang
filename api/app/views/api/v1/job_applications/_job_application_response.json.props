@@ -1,0 +1,11 @@
+json.partial!(
+  partial: 'api/v1/job_applications/job_application_base',
+  locals: { job_application: job_application }
+)
+
+company = job_application.company
+json.company do
+  json.name company.name
+  json.website_url company.website_url
+  json.logo_url company.logo_url
+end

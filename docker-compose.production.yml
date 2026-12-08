@@ -18,6 +18,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?error}
       # cors
       CLIENT_ORIGIN: ${CLIENT_ORIGIN:?error}
+      API_URL: ${VITE_API_HOST:?error}
   client:
     extends:
       file: docker-compose.yml
@@ -41,3 +42,4 @@ services:
 
 volumes:
   postgres:
+  active_storage:

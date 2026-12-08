@@ -8,4 +8,8 @@ class CompanyPolicy < ApplicationPolicy
   def index_scope
     record.where(job_applications: Current.user.job_applications)
   end
+
+  def logo?
+    true
+  end
 end

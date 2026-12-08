@@ -1,0 +1,4 @@
+json.partial!(
+  partial: 'api/v1/job_applications/job_application_response',
+  locals: { job_application: @job_application }
+)

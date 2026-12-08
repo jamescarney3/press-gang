@@ -29,6 +29,7 @@ export interface Recruiter {
   emailAddress?: string;
   phoneNumber?: string;
   linkedInUrl?: string;
+  avatarUrl?: string | null;
   jobApplications?: JobApplication[];
 }
 
@@ -36,6 +37,7 @@ export interface Company {
   id: number;
   name: number;
   websiteUrl: string;
+  logoUrl?: string | null;
   createdAt: string;
   updatedAt: string;
 }

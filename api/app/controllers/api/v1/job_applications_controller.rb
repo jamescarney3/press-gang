@@ -14,9 +14,9 @@ module Api
         authorize @job_application
 
         render json: @job_application.as_json(include: {
-                                                company: { only: %i[name website_url] },
+                                                company: { only: %i[name website_url], methods: [:logo_url] },
                                                 comments: { only: %i[id text created_at], methods: [:created_at_ymd] },
-                                                recruiter: { only: %i[first_name last_name] },
+                                                recruiter: { only: %i[first_name last_name], methods: [:avatar_url] },
                                                 questions: { only: %i[id prompt answer created_at],
                                                              methods: [:created_at_ymd] }
                                               }, methods: [:applied_date])
@@ -25,32 +25,47 @@ module Api
       def create
         @job_application = JobApplication.new(job_application_params)
         @job_application.user = Current.user
-
         authorize @job_application
         authorize @job_application.company
-
-        @job_application.save!
-
-        render json: @job_application
+        save_job_application!
+        render :create
       end
 
       def update
         @job_application = JobApplication.find(params[:id])
-
         authorize @job_application
-
-        @job_application.update(job_application_params)
-
-        render json: @job_application.as_json(include: {
-                                                company: { only: %i[name website_url] }
-                                              }, methods: [:applied_date])
+        save_job_application!
+        render :update
       end
 
       private
 
+      ##### UTILS #####
+      def save_job_application!
+        JobApplication.transaction do
+          @job_application.assign_attributes(job_application_params)
+
+          company_logo_upload_id = logo_upload_params.dig(:company_attributes, :logo_upload_id)
+          if company_logo_upload_id.present?
+            pending_upload = PendingUpload.claim!(company_logo_upload_id, user: Current.user)
+            @job_application.company.logo.attach(pending_upload.file.blob)
+            pending_upload.destroy!
+          end
+
+          @job_application.save!
+        end
+      end
+
+      ##### PARAMS #####
+
       def job_application_params
         params.require(:job_application).permit(:role_title, :listing_url, :status, :recruiter_id,
                                                 company_attributes: %i[name website_url])
+      end
+
+      def logo_upload_params
+        params.require(:job_application)
+              .permit(company_attributes: [:logo_upload_id])
       end
 
       def filter_params

@@ -12,7 +12,7 @@ type PropertyOf<T> = T[keyof T];
 
 type FetchOptions = {
   method?: PropertyOf<typeof HTTP_METHODS>;
-  body?: string;
+  body?: BodyInit;
   search?: Record<string, string | number>;
 };
 
@@ -20,9 +20,7 @@ const apiFetch = async (path: string, options?: FetchOptions) => {
   const url = new URL([API_PATH, path].join(''), API_HOST);
   const apiOptions = {
     credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' },
   };
 
   if (options?.search) url.search = new URLSearchParams(options.search as Record<string, string>).toString();
@@ -63,8 +61,38 @@ export const getJobApplication = async (id: number) => {
   return await apiFetch(['/job_applications', id].join('/'));
 };
 
-export const createJobApplication = async (jobApplication: unknown) => {
-  return await apiFetch('/job_applications', { method: HTTP_METHODS.POST, body: JSON.stringify({ jobApplication }) });
+export type JobApplicationSubmission = {
+  jobApplication: {
+    roleTitle: string;
+    listingUrl: string;
+    recruiterId?: number;
+    companyAttributes: {
+      name: string;
+      websiteUrl: string;
+    };
+  };
+  logoUploadId?: number;
+};
+
+export const uploadImage = async (file: File): Promise<{ id: number }> => {
+  const formData = new FormData();
+  formData.append('file', file);
+  return await apiFetch('/uploads', { method: HTTP_METHODS.POST, body: formData });
+};
+
+export const createJobApplication = async ({ jobApplication, logoUploadId }: JobApplicationSubmission) => {
+  const payload = {
+    ...jobApplication,
+    companyAttributes: {
+      ...jobApplication.companyAttributes,
+      ...(logoUploadId ? { logoUploadId } : {}),
+    },
+  };
+
+  return await apiFetch('/job_applications', {
+    method: HTTP_METHODS.POST,
+    body: JSON.stringify({ jobApplication: payload }),
+  });
 };
 
 export const updateJobApplication = async (id: number, jobApplication: Record<string, unknown>) => {
@@ -106,14 +134,27 @@ export const getRecruiters = async (search: { search?: string } = {}) => {
   return await apiFetch('/recruiters', { search });
 };
 
-export const createRecruiter = async (recruiter: {
-  firstName: string;
-  lastName?: string;
-  emailAddress?: string;
-  phoneNumber?: string;
-  linkedInUrl?: string;
-}) => {
-  return await apiFetch('/recruiters', { method: HTTP_METHODS.POST, body: JSON.stringify({ recruiter }) });
+export type RecruiterSubmission = {
+  recruiter: {
+    firstName: string;
+    lastName: string;
+    emailAddress: string;
+    phoneNumber: string;
+    linkedInUrl: string;
+  };
+  avatarUploadId?: number;
+};
+
+export const createRecruiter = async ({ recruiter, avatarUploadId }: RecruiterSubmission) => {
+  const payload = {
+    ...recruiter,
+    ...(avatarUploadId ? { avatarUploadId } : {}),
+  };
+
+  return await apiFetch('/recruiters', {
+    method: HTTP_METHODS.POST,
+    body: JSON.stringify({ recruiter: payload }),
+  });
 };
 
 export const getRecruiter = async (id: number) => {

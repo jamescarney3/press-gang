@@ -1,9 +1,5 @@
 #!/bin/sh
 
-echo '**************************'
-echo 'STARTING CLIENT PRODUCTION'
-echo '**************************'
-
 pnpm build
 
 # interpolate $CLIENT_PORT env var into nginx configuration and write result
