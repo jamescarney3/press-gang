@@ -5,6 +5,10 @@ class CompanyPolicy < ApplicationPolicy
     true
   end
 
+  def update?
+    true
+  end
+
   def index_scope
     record.where(job_applications: Current.user.job_applications)
   end

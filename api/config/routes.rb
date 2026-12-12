@@ -21,12 +21,12 @@ Rails.application.routes.draw do
       resource :session, only: %i[create destroy show]
       resources :uploads, only: %i[create]
       resources :job_applications, only: %i[index show create update]
-      resources :companies, only: %i[index] do
+      resources :companies, only: %i[index update] do
         get :logo, on: :member
       end
       resources :comments, only: %i[index create destroy]
       resources :questions, only: %i[index create destroy]
-      resources :recruiters, only: %i[index create show] do
+      resources :recruiters, only: %i[index create update show] do
         get :avatar, on: :member
       end
     end

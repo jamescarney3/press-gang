@@ -28,6 +28,25 @@ module Api
         render :show
       end
 
+      def update
+        @recruiter = Recruiter.find(params[:id])
+        authorize @recruiter
+
+        Recruiter.transaction do
+          @recruiter.assign_attributes(recruiter_params)
+
+          if avatar_upload_params[:avatar_upload_id].present?
+            pending_upload = PendingUpload.claim!(avatar_upload_params[:avatar_upload_id], user: Current.user)
+            @recruiter.avatar.attach(pending_upload.file.blob)
+            pending_upload.destroy!
+          end
+
+          @recruiter.save!
+        end
+
+        render :show
+      end
+
       def avatar
         recruiter = Recruiter.find(params[:id])
         authorize recruiter

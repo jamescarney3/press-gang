@@ -14,7 +14,7 @@ module Api
         authorize @job_application
 
         render json: @job_application.as_json(include: {
-                                                company: { only: %i[name website_url], methods: [:logo_url] },
+                                                company: { only: %i[name website_url id], methods: [:logo_url] },
                                                 comments: { only: %i[id text created_at], methods: [:created_at_ymd] },
                                                 recruiter: { only: %i[first_name last_name], methods: [:avatar_url] },
                                                 questions: { only: %i[id prompt answer created_at],
