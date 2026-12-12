@@ -14,6 +14,8 @@ import NavBar from '~/components/nav-bar';
 
 import theme from '~/styles/mui-theme';
 
+// import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+
 const queryClient = new QueryClient();
 
 function App() {

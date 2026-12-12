@@ -129,6 +129,13 @@ export const getCompanies = async () => {
   return await apiFetch('/companies');
 };
 
+export const updateCompany = async (id: number, company: Record<string, unknown>) => {
+  return await apiFetch(['/companies', id].join('/'), {
+    method: HTTP_METHODS.PATCH,
+    body: JSON.stringify({ company }),
+  });
+};
+
 /**** RECRUITERS ****/
 export const getRecruiters = async (search: { search?: string } = {}) => {
   return await apiFetch('/recruiters', { search });
@@ -159,4 +166,11 @@ export const createRecruiter = async ({ recruiter, avatarUploadId }: RecruiterSu
 
 export const getRecruiter = async (id: number) => {
   return await apiFetch(['/recruiters', id].join('/'));
+};
+
+export const updateRecruiter = async (id: number, recruiter: Record<string, unknown>) => {
+  return await apiFetch(['/recruiters', id].join('/'), {
+    method: HTTP_METHODS.PATCH,
+    body: JSON.stringify({ recruiter }),
+  });
 };

@@ -13,13 +13,15 @@ import {
   getQuestions,
   createQuestion,
   getCompanies,
+  updateCompany,
   getRecruiters,
   createRecruiter,
+  updateRecruiter,
   getRecruiter,
   uploadImage,
 } from '~/services/api';
 import type { JobApplicationSubmission, RecruiterSubmission } from '~/services/api';
-import type { JobApplication, Recruiter } from '~/types';
+import type { JobApplication, Recruiter, Company } from '~/types';
 
 export const useGetSession = () => {
   return useQuery({
@@ -147,6 +149,17 @@ export const useGetCompanies = () => {
   });
 };
 
+export const useUpdateCompany = (id: number, { onSuccess }: { onSuccess?: (company: Company) => void } = {}) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (companyData: Record<string, unknown>) => updateCompany(id, companyData),
+    onSuccess: (company: Company) => {
+      client.invalidateQueries({ queryKey: ['job-application'] });
+      onSuccess?.(company);
+    },
+  });
+};
+
 /**** RECRUITERS ****/
 export const useGetRecruiters = (params: { search?: string } = {}) => {
   return useQuery({
@@ -168,6 +181,17 @@ export const useCreateRecruiter = ({ onSuccess }: { onSuccess?: (recruiter: Recr
     mutationFn: (recruiter: RecruiterSubmission) => createRecruiter(recruiter),
     onSuccess: (recruiter: Recruiter) => {
       client.invalidateQueries({ queryKey: ['recruiters'] });
+      onSuccess?.(recruiter);
+    },
+  });
+};
+
+export const useUpdateRecruiter = (id: number, { onSuccess }: { onSuccess?: (recruiter: Recruiter) => void } = {}) => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (recruiterData: Record<string, unknown>) => updateRecruiter(id, recruiterData),
+    onSuccess: (recruiter: Recruiter) => {
+      client.invalidateQueries({ queryKey: ['recruiter'] });
       onSuccess?.(recruiter);
     },
   });
