@@ -12,6 +12,8 @@ class JobApplication < ApplicationRecord
 
   accepts_nested_attributes_for :company
 
+  default_scope { order(created_at: :desc) }
+
   def applied_date
     created_at.strftime('%F')
   end

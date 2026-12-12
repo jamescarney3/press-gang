@@ -15,14 +15,8 @@ module Api
         authorize @company
 
         Company.transaction do
-          @company.assign_attributes(company_params)
-
-          if logo_upload_params[:logo_upload_id].present?
-            pending_upload = PendingUpload.claim!(logo_upload_params[:logo_upload_id], user: Current.user)
-            @company.logo.attach(pending_upload.file.blob)
-            pending_upload.destroy!
-          end
-
+          assign_company_params
+          attach_logo
           @company.save!
         end
 
@@ -38,6 +32,20 @@ module Api
       end
 
       private
+
+      def assign_company_params
+        @company.assign_attributes(company_params)
+      end
+
+      def attach_logo
+        return unless logo_upload_params[:logo_upload_id].present?
+
+        pending_upload = PendingUpload.claim!(logo_upload_params[:logo_upload_id], user: Current.user)
+        @company.logo.attach(pending_upload.file.blob)
+        pending_upload.destroy!
+      end
+
+      ##### PARAMS #####
 
       def company_params
         params.require(:company).permit(:name, :website_url)

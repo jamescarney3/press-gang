@@ -16,7 +16,12 @@ module Api
       def create
         @recruiter = Recruiter.new(recruiter_params)
         authorize @recruiter
-        save_recruiter!
+
+        Recruiter.transaction do
+          attach_logo
+          @recruiter.save!
+        end
+
         render :show
       end
 
@@ -33,14 +38,8 @@ module Api
         authorize @recruiter
 
         Recruiter.transaction do
-          @recruiter.assign_attributes(recruiter_params)
-
-          if avatar_upload_params[:avatar_upload_id].present?
-            pending_upload = PendingUpload.claim!(avatar_upload_params[:avatar_upload_id], user: Current.user)
-            @recruiter.avatar.attach(pending_upload.file.blob)
-            pending_upload.destroy!
-          end
-
+          assign_recruiter_params
+          attach_logo
           @recruiter.save!
         end
 
@@ -59,17 +58,16 @@ module Api
 
       ##### UTILS #####
 
-      def save_recruiter!
-        Recruiter.transaction do
-          upload_id = avatar_upload_params[:avatar_upload_id]
-          if upload_id.present?
-            pending_upload = PendingUpload.claim!(upload_id, user: Current.user)
-            @recruiter.avatar.attach(pending_upload.file.blob)
-            pending_upload.destroy!
-          end
+      def assign_recruiter_params
+        @recruiter.assign_attributes(recruiter_params)
+      end
 
-          @recruiter.save!
-        end
+      def attach_logo
+        return unless avatar_upload_params[:avatar_upload_id].present?
+
+        pending_upload = PendingUpload.claim!(avatar_upload_params[:avatar_upload_id], user: Current.user)
+        @recruiter.avatar.attach(pending_upload.file.blob)
+        pending_upload.destroy!
       end
 
       ##### PARAMS #####
