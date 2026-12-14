@@ -5,7 +5,7 @@ import ApplicationQuestion from '~/components/application-question';
 import { useDeleteJobApplicationComment } from '~/services/queries';
 import type { JobApplication, Question } from '~/types';
 
-// declare this with vi.hoisted to run before
+// declare this with vi.hoisted to get assigned before mocking the queries module
 const mockedMutate = vi.hoisted(() => vi.fn());
 
 vi.mock('~/services/queries', () => ({
