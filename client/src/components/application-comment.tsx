@@ -1,5 +1,6 @@
 import { Button } from '@mui/material';
 
+import MarkdownContent from '~/components/markdown-content';
 import type { Comment, JobApplication } from '~/types';
 
 import styles from '~/styles/components/application-comment.module.css';
@@ -25,7 +26,9 @@ const ApplicationComment = (props: ApplicationCommentProps) => {
       <Button className={styles.commentButton} onClick={onClickDeleteButton}>
         ✕
       </Button>
-      <div className={styles.commentText}>{comment.text}</div>
+      <div className={styles.commentText}>
+        <MarkdownContent content={comment.text} />
+      </div>
     </div>
   );
 };
