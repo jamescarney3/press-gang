@@ -1,5 +1,6 @@
 import { Button } from '@mui/material';
 
+import MarkdownContent from '~/components/markdown-content';
 import type { Question, JobApplication } from '~/types';
 
 import styles from '~/styles/components/application-question.module.css';
@@ -26,9 +27,13 @@ const ApplicationComment = (props: ApplicationQuestionProps) => {
         ✕
       </Button>
       <h3 className={styles.questionHeading}>Prompt:</h3>
-      <p className={styles.questionPrompt}>{question.prompt}</p>
+      <div className={styles.questionPrompt}>
+        <MarkdownContent content={question.prompt} />
+      </div>
       <h3 className={styles.questionHeading}>Answer:</h3>
-      <p className={styles.questionAnswer}>{question.answer}</p>
+      <div className={styles.questionAnswer}>
+        <MarkdownContent content={question.answer} />
+      </div>
     </div>
   );
 };

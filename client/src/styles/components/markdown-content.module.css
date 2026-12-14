@@ -1,0 +1,21 @@
+.markdown-content > :first-child {
+  margin-top: 0;
+}
+
+.markdown-content > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content p,
+.markdown-content ul,
+.markdown-content ol,
+.markdown-content blockquote,
+.markdown-content pre {
+  margin-top: 0;
+  margin-bottom: var(--spacing-2);
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: var(--spacing-6);
+}
