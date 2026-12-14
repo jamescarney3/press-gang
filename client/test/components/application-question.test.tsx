@@ -5,10 +5,11 @@ import ApplicationQuestion from '~/components/application-question';
 import { useDeleteJobApplicationComment } from '~/services/queries';
 import type { JobApplication, Question } from '~/types';
 
-const { mutate } = vi.hoisted(() => ({ mutate: vi.fn() }));
+// declare this with vi.hoisted to run before
+const mockedMutate = vi.hoisted(() => vi.fn());
 
 vi.mock('~/services/queries', () => ({
-  useDeleteJobApplicationComment: vi.fn(() => ({ mutate })),
+  useDeleteJobApplicationComment: vi.fn(() => ({ mutate: mockedMutate })),
 }));
 
 describe('ApplicationQuestion component', () => {
@@ -37,6 +38,6 @@ describe('ApplicationQuestion component', () => {
     fireEvent.click(within(container).getByRole('button'));
 
     expect(useDeleteJobApplicationComment).toHaveBeenCalledWith(application.id, question.id);
-    expect(mutate).toHaveBeenCalledOnce();
+    expect(mockedMutate).toHaveBeenCalledOnce();
   });
 });
