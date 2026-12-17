@@ -28,6 +28,8 @@ gem 'pg_search'
 gem 'props_template'
 
 group :development, :test do
+  gem 'factory_bot_rails', '~> 6.5'
+  gem 'faker'
   gem 'minitest', '~> 5.20'
 
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

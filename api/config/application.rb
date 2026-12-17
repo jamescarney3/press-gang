@@ -24,6 +24,7 @@ module MyApp
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
+    config.factory_bot.definition_file_paths = [Rails.root.join('test/factories')]
     config.active_storage.draw_routes = false
     config.x.api_url = ENV.fetch('API_URL', 'http://localhost:3000').delete_suffix('/')
 
