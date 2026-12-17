@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'active_support/core_ext/integer/time'
+require Rails.root.join('lib/factory_bot_find_or_create_by')
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
