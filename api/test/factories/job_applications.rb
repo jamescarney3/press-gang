@@ -14,13 +14,17 @@ SEED_ROLE_TITLES = [
   'Astra Militarum Probator',
   'Guard Who Only Lies',
   'Guard Who Only Tells The Truth'
-]
+].freeze
 
 FactoryBot.define do
   factory :job_application do
+    transient do
+      sequence(:current_role_title) { |n| SEED_ROLE_TITLES[n - 1] }
+    end
+
     association :user
     association :company
-    role_title { SEED_ROLE_TITLES.delete(SEED_ROLE_TITLES.sample) || Faker::Job.title }
+    role_title { current_role_title || Faker::Job.title }
     listing_url { "#{company.website_url}/jobs/#{role_title.gsub(/\s+/, '')}" }
   end
 end

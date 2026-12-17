@@ -14,7 +14,8 @@ if Rails.env.development?
 
   users.each do |user|
     30.times do
-      job_application = FactoryBot.find_or_create_by(:job_application, find_by: { user:, company: FactoryBot.create(:company) })
+      job_application = FactoryBot.find_or_create_by(:job_application,
+                                                     find_by: { user:, company: FactoryBot.create(:company) })
 
       commentable = job_application
       FactoryBot.find_or_create_by(:comment, find_by: { user:, commentable: })
@@ -23,7 +24,7 @@ if Rails.env.development?
     end
 
     3.times do
-      if (Recruiter.count < 3)
+      if Recruiter.count < 3
         recruiter = FactoryBot.create(:recruiter)
         user.job_applications.sample(2).each { |a| a.update(recruiter:) }
       end
