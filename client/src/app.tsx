@@ -9,6 +9,7 @@ import JobApplicationsShowPage from '~/pages/job-applications/show';
 import RecruitersIndexPage from '~/pages/recruiters/index';
 import RecruitersNewPage from '~/pages/recruiters/new';
 import RecruitersShowPage from '~/pages/recruiters/show';
+import QuestionsIndexPage from '~/pages/questions/index';
 import AuthContainer from '~/components/auth-container';
 import NavBar from '~/components/nav-bar';
 
@@ -33,6 +34,9 @@ function App() {
           <Route index element={<RecruitersIndexPage />} />
           <Route path="new" element={<RecruitersNewPage />} />
           <Route path=":id" element={<RecruitersShowPage />} />
+        </Route>
+        <Route path="questions">
+          <Route index element={<QuestionsIndexPage />} />
         </Route>
       </Routes>
     </AuthContainer>

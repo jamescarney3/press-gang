@@ -60,3 +60,16 @@ export interface Question {
   jobApplication: JobApplication;
   user: User;
 }
+
+export interface QuestionSearchResult {
+  id: number;
+  prompt: string;
+  answer: string;
+  jobApplication: {
+    id: number;
+    roleTitle: string;
+    company: {
+      name: string;
+    };
+  };
+}

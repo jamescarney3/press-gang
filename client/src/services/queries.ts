@@ -122,7 +122,7 @@ export const useCreateJobApplicationComment = (
 /**** QUESTIONS ****/
 export const useGetQuestions = (params: { search?: string } = {}) => {
   return useQuery({
-    queryKey: ['questions', 'index'],
+    queryKey: ['questions', 'index', params],
     queryFn: () => getQuestions({ ...params }),
   });
 };
