@@ -4,7 +4,8 @@ module Api
   module V1
     class QuestionsController < Api::V1::ApplicationController
       def index
-        @questions = policy_scope Question.where(filter_params)
+        # eager load job applications and companies with these
+        @questions = policy_scope Question.includes(job_application: :company).where(filter_params)
         @questions = @questions.search_by_prompt_and_answer(search_param) if search_param.present?
 
         render :index
