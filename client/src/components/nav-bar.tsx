@@ -51,6 +51,9 @@ const NavBar = () => {
               <Button component={NavLink} to="/recruiters" color="inherit">
                 Recruiters
               </Button>
+              <Button component={NavLink} to="/questions" color="inherit">
+                Questions
+              </Button>
             </>
           )}
           {isSmallScreen && (
@@ -71,6 +74,9 @@ const NavBar = () => {
                 </MenuItem>
                 <MenuItem component={NavLink} to="/recruiters" onClick={handleMenuClose}>
                   Recruiters
+                </MenuItem>
+                <MenuItem component={NavLink} to="/questions" onClick={handleMenuClose}>
+                  Questions
                 </MenuItem>
               </Menu>
             </>

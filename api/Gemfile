@@ -23,6 +23,7 @@ gem 'olive_branch'
 
 # search
 gem 'pg_search'
+gem 'pg_trgm', '~> 0.0.1'
 
 # API serialization
 gem 'props_template'

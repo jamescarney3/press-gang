@@ -16,7 +16,11 @@ module Api
         sign_in_main_user
         get api_v1_questions_url
         assert_response :success
-        assert_equal [own_question.id], response.parsed_body.pluck('id')
+        assert_includes response.parsed_body.pluck('id'), own_question.id
+        application = response.parsed_body.first.fetch('jobApplication')
+        assert_equal job_applications(:one).id, application.fetch('id')
+        assert_equal job_applications(:one).role_title, application.fetch('roleTitle')
+        assert_equal job_applications(:one).company.name, application.dig('company', 'name')
       end
 
       test 'should search questions by prompt and answer' do

@@ -4,11 +4,12 @@ json.array! @questions do |question|
     locals: { question: question }
   )
 
-  json.job_application do |foo|
+  json.job_application do
     job_application = question.job_application
+    json.id job_application.id
+    json.role_title job_application.role_title
     json.company do
-        company = job_application.company
-        json.name company.name
+      json.name job_application.company.name
     end
   end
 end

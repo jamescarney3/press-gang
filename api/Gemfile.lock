@@ -171,6 +171,7 @@ GEM
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
+    pg_trgm (0.0.1)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.0)
@@ -295,6 +296,7 @@ DEPENDENCIES
   olive_branch
   pg (~> 1.1)
   pg_search
+  pg_trgm (~> 0.0.1)
   props_template
   propshaft
   puma (>= 5.0)
